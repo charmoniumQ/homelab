@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 let
+  domain = "telegram.mautrix.${config.networking.domain}";
   homeserverPort = 57261;
   appservicePort = 29317;
   user = "mautrix-telegram";
@@ -39,7 +40,7 @@ in {
           database = "postgres:///mautrix-meta?host=/var/run/postgresql/";
           public = {
             prefix = "";
-            external = "https://telegram.mautrix.${config.networking.domain}";
+            external = "https://${domain}";
           };
         };
         bridge = {
@@ -70,8 +71,9 @@ in {
   ];
   reverseProxy = {
     domains = {
-      "telegram.mautrix.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

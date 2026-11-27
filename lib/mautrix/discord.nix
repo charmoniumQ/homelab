@@ -1,5 +1,6 @@
 { pkgs, config, ... }:
 let
+  domain = "discord.mautrix.samgrayson.me";
   package = pkgs.mautrix-discord;
   settings = builtins.fromJSON (
     builtins.readFile (
@@ -48,8 +49,9 @@ in {
   };
   reverseProxy = {
     domains = {
-      "discord.mautrix.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

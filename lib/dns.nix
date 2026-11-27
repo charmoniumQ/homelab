@@ -11,17 +11,24 @@
   };
   options = {
     dns = {
-      servers = lib.mkOption {
+      upstreamServers = lib.mkOption {
         type = lib.types.listOf lib.types.nonEmptyStr;
         description = "DNS servers to forward requests to";
         default = [
-          "1.1.1.1@853#cloudflare-dns.com"
-          "1.0.0.1@853#cloudflare-dns.com"
+          "1.1.1.1"
+          "1.0.0.1"
+          "2606:4700:4700::1111"
+          "2606:4700:4700::1001"
         ];
       };
       localDomains = lib.mkOption {
         type = lib.types.listOf (lib.types.strMatching "[a-z0-9][a-z0-9.-]+[a-z0-9]");
         description = "Additional DNS names to route to this host";
+        default = [ ];
+      };
+      privateLocalDomains = lib.mkOption {
+        type = lib.types.listOf (lib.types.strMatching "[a-z0-9][a-z0-9.-]+[a-z0-9]");
+        description = "Additional DNS names to route to this host, but only to those on the WireGuard LAN";
         default = [ ];
       };
     };

@@ -25,6 +25,7 @@ in {
     domains = {
       "plausible.${config.networking.domain}" = {
         port = cfg.server.port;
+        internalOnly = false;
       };
     };
   };

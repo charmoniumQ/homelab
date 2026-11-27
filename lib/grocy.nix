@@ -144,7 +144,4 @@ in {
       };
     };
   };
-  dns = {
-    localDomains = [ "${cfg.hostName}" ];
-  };
 }

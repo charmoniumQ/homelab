@@ -22,6 +22,7 @@ in {
     domains = {
       "${base-url}" = {
         port = port;
+        internalOnly = false;
       };
     };
   };

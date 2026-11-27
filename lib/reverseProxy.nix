@@ -1,9 +1,18 @@
 { config, lib, ... }:
 {
   config = {
-    # dns = {
-    #   localDomains = lib.debug.traceVal builtins.attrNames config.reverseProxy.domains;
-    # };
+    dns = {
+      localDomains = builtins.map
+        (value: value.host)
+        (builtins.filter
+          (value: !value.internalOnly)
+          (builtins.attrValues config.reverseProxy.domains));
+      privateLocalDomains = builtins.map
+        (value: value.host)
+        (builtins.filter
+          (value: value.internalOnly)
+          (builtins.attrValues config.reverseProxy.domains));
+    };
     networking = {
       firewall = {
         allowedTCPPorts = lib.lists.optionals

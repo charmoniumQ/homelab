@@ -57,24 +57,31 @@ in {
     domains = {
       "jellyfin.${config.networking.domain}" = {
         port = jellyfinHttpPort;
+        internalOnly = true;
       };
       "sonarr.${config.networking.domain}" = {
         port = sonarrPort;
+        internalOnly = true;
       };
       "radarr.${config.networking.domain}" = {
         port = radarrPort;
+        internalOnly = true;
       };
       "readarr.${config.networking.domain}" = {
         port = readarrPort;
+        internalOnly = true;
       };
       "bazarr.${config.networking.domain}" = {
         port = bazarrPort;
+        internalOnly = true;
       };
       "prowlarr.${config.networking.domain}" = {
         port = prowlarrPort;
+        internalOnly = true;
       };
       "qbittorrent.${config.networking.domain}" = {
         port = qbittorrentPort;
+        internalOnly = true;
       };
     };
   };

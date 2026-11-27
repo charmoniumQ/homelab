@@ -24,6 +24,7 @@ in {
   environment = {
     systemPackages = with pkgs; [
       mesa-demos
+      linuxPackages_latest.turbostat
     ];
   };
   hardware = {

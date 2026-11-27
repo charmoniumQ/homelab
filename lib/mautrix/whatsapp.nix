@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 let
+  domain = "whatsapp.mautrix.samgrayson.me";
   homeserverPort = 57261;
   appservicePort = 29318;
   user = "mautrix-whatsapp";
@@ -28,7 +29,7 @@ in {
           address = "http://localhost:${builtins.toString appservicePort}";
           hostname = "127.0.0.1";
           port = appservicePort;
-          public_address = "https://whatsapp.mautrix.${config.networking.domain}";
+          public_address = "https://${domain}";
         };
         database = {
           type = "postgres";
@@ -64,8 +65,9 @@ in {
   ];
   reverseProxy = {
     domains = {
-      "whatsapp.mautrix.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

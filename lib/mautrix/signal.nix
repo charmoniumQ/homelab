@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 let
+  domain = "signal.mautrix.${config.networking.domain}";
   homeserverPort = 57261;
   appservicePort = 29328;
   user = "mautrix-signal";
@@ -37,8 +38,9 @@ in {
   ];
   reverseProxy = {
     domains = {
-      "signal.mautrix.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

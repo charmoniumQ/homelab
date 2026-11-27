@@ -3,6 +3,7 @@
 , ...
 }:
 let
+  domain = "immich.${config.networking.domain}";
   cfg = config.services.immich;
 in {
   services = {
@@ -20,7 +21,7 @@ in {
       };
       settings = {
         server = {
-          externalDomain = "https://immich.samgrayson.me";
+          externalDomain = "https://${domain}";
         };
       };
     };
@@ -31,8 +32,9 @@ in {
     };
     reverseProxy = {
       domains = {
-        "immich.${config.networking.domain}" = {
+        "${domain}" = {
           port = cfg.port;
+          internalOnly = true;
         };
       };
     };

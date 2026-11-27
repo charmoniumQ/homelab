@@ -13,6 +13,7 @@ let
     console.log("login token " + teamConfig.token + " " + cookie);
   })());
   */
+  domain = "slack.mautrix.samgrayson.me";
   package = pkgs.mautrix-slack;
   settings = builtins.fromJSON (
     builtins.readFile (
@@ -61,8 +62,9 @@ in {
   };
   reverseProxy = {
     domains = {
-      "slack.mautrix.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

@@ -1,13 +1,17 @@
-{ config, ... }: {
+{ config, ... }:
+let
+  domain = "dawarich.samgrayson.me";
+  port = 3861;
+in {
   config = {
     services = {
       dawarich = {
         enable = true;
-        webPort = 3861;
-        localDomain = "dawarich.samgrayson.me";
+        webPort = port;
+        localDomain = domain;
         configureNginx = false;
         environment = {
-          APPLICATION_URL = "https://dawarich.samgrayson.me";
+          APPLICATION_URL = "https://${domain}";
           OIDC_CLIENT_ID = "dawarich";
           OIDC_ISSUER = "https://keycloak.samgrayson.me/realms/home";
           OIDC_PROVIDER_NAME = "Home SSO";
@@ -28,6 +32,7 @@
       domains = {
         "${config.services.dawarich.localDomain}" = {
           port = config.services.dawarich.webPort;
+          internalOnly = true;
         };
       };
     };

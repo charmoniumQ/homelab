@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 let
+  hostname = "jupyter.${config.networking.domain}";
   cfg = config.services.jupyter;
 in {
   config = {
@@ -69,8 +70,9 @@ in {
     };
     reverseProxy = lib.attrsets.optionalAttrs cfg.enable {
       domains = {
-        "jupyter.${config.networking.domain}" = {
+        "${hostname}" = {
           port = config.services.jupyter.port;
+          internalOnly = true;
         };
       };
     };

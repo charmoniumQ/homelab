@@ -21,7 +21,7 @@
     ../../lib/locale.nix
     ../../lib/podman.nix
     ../../lib/docker.nix
-    #../../lib/fwupd.nix
+    ../../lib/fwupd.nix
     ../../lib/nixConf.nix
     ../../lib/pia.nix
     ../../lib/piv-auth.nix
@@ -32,6 +32,8 @@
     ../../lib/ssh.nix
     ../../lib/sysadmin.nix
     ../../lib/sysrq.nix
+    ../../lib/wg/options.nix
+    ../../lib/wg/client.nix
     # ../../lib/tracing.nix # enable temporarily with `sudo sysctl -w kernel.perf_event_paranoid=1
   ];
 

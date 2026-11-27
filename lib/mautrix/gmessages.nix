@@ -1,5 +1,6 @@
 { pkgs, config, ... }:
 let
+  domain = "gmessages.mautrix.samgrayson.me";
   package = pkgs.mautrix-gmessages;
   settings = builtins.fromJSON (
     builtins.readFile (
@@ -48,8 +49,9 @@ in {
   };
   reverseProxy = {
     domains = {
-      "mautrix-gmessages.samgrayson.me" = {
+      "${domain}" = {
         port = appservicePort;
+        internalOnly = true;
       };
     };
   };

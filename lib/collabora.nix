@@ -15,9 +15,10 @@ in {
   };
   reverseProxy = {
     domains = {
-      "collabora.${config.networking.domain}" = {
+      "${hostname}" = {
         inherit (cfg) port;
         host = "127.0.0.1";
+        internalOnly = true;
       };
     };
   };

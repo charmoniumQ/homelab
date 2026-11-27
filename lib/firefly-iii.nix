@@ -6,9 +6,7 @@
 }:
 let
   hostname = "firefly-iii.${config.networking.domain}";
-
   cfg = config.services.firefly-iii;
-
 in {
   services = {
     firefly-iii = {
@@ -68,9 +66,6 @@ in {
         ensureDBOwnership = true;
       } ];
     };
-  };
-  dns = lib.attrsets.optionalAttrs cfg.enable {
-    localDomains = [ hostname ];
   };
   users = lib.attrsets.optionalAttrs cfg.enable {
     users = {

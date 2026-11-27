@@ -1,5 +1,10 @@
 { config, pkgs, ... }:
-{
+let
+  hostname = "matomo.${config.networking.domain}";
+in {
+  dns = {
+    localDomains = [ hostname ];
+  };
   services = {
     mysql = {
       enable = true;
@@ -16,7 +21,7 @@
     matomo = {
       enable = true;
       webServerUser = "caddy";
-      hostname = "matomo.${config.networking.domain}";
+      hostname = hostname;
     };
     caddy = {
       virtualHosts = {

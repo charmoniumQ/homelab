@@ -19,11 +19,10 @@ in {
     ../../lib/dyndns.nix
     ../../lib/externalSmtp.nix
     ../../lib/fail2ban.nix
-    ../../lib/firefly-iii.nix
     #../../lib/grafana.nix
     #../../lib/grocy.nix
     #../../lib/garage.nix
-    ../../lib/jupyter.nix
+    # ../../lib/jupyter.nix
     ../../lib/keycloak.nix
     ../../lib/locale.nix
     #../../lib/loki.nix
@@ -61,12 +60,13 @@ in {
     ../../lib/sysadmin.nix
     ../../lib/sysadmin.nix
     ../../lib/vaultwarden.nix
+    ../../lib/wg/options.nix
+    ../../lib/wg/server.nix
 
     # providers
     # ../../contracts/dns/namecheap-client.nix
 
   ];
-  
 
   users = {
     users = {
@@ -108,8 +108,12 @@ in {
     randomizedDelay = "4h";
   };
   networking = {
-    domain = "samgrayson.me";
     enableIPv6 = true;
+  };
+  dns = {
+    privateLocalDomains = [
+      "ssh.${config.networking.domain}"
+    ];
   };
   services = {
     keycloak = {
@@ -163,60 +167,15 @@ in {
       };
     };
     dyndns = {
-      entries = [
-        {
-          protocol = "namecheap";
-          server = "dynamicdns.park-your-domain.com";
-          hosts = [
-            "webhooks.hookshot.matrix"
-            "hookshot.matrix"
-            "admin.matrix"
-            "slack.mautrix"
-            "whatsapp.mautrix"
-            "telegram.mautrix"
-            "instagram.mautrix"
-            "facebook.mautrix"
-            "signal.mautrix"
-            "discord.mautrix"
-            "mautrix-gmessages"
-            "ntfy"
-            "cloud"
-            "jupyter"
-            "collabora"
-            "onlyoffice"
-            "grafana"
-            "nextcloud"
-            "vaultwarden"
-            "home-assistant"
-            "matrix"
-            "element"
-            "mpd"
-            "plausible"
-            "matomo"
-            "keycloak"
-            "s3.garage"
-            "*.s3.garage"
-            "*.web.garage"
-            "admin.garage"
-            "budget"
-            "dawarich"
-          ] ++ lib.lists.optional config.services.firefly-iii.enable "firefly-iii";
-          passwordFile = config.age.secrets.namecheapPassword.path;
-        }
-      ];
+      protocol = "namecheap";
+      server = "dynamicdns.park-your-domain.com";
+      passwordFile = config.age.secrets.namecheapPassword.path;
     };
     matrix-synapse = {
       extraConfigFiles = [
         config.age.secrets.synapse-registration.path
       ];
     };
-    # firefly-iii = {
-    #   enable = false;
-    #   settings = {
-    #     APP_KEY_FILE = config.age.secrets.firefly-iii-app-key.path;
-    #     DB_PASSWORD_FILE = config.age.secrets.firefly-iii-postgres.path;
-    #   };
-    # };
   };
   environment = {
     systemPackages = [
@@ -277,19 +236,6 @@ in {
         file = ../../secrets/home-assistant-secrets.yaml.age;
         owner = config.users.users.hass.name;
         group = config.users.users.hass.group;
-      };
-    } // lib.attrsets.optionalAttrs config.services.firefly-iii.enable {
-      firefly-iii-app-key = {
-        file = ../../secrets/firefly-iii-app-key.age;
-        mode = "0400";
-        owner = config.services.firefly-iii.user;
-        group = config.services.firefly-iii.group;
-      };
-      firefly-iii-postgres = {
-        file = ../../secrets/firefly-iii-postgres.age;
-        mode = "0400";
-        owner = config.services.firefly-iii.user;
-        group = config.services.firefly-iii.group;
       };
     };
   };

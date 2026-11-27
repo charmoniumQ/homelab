@@ -1,5 +1,6 @@
 { config, lib, ... }:
 let
+  hostname = "keycloak.${config.networking.domain}";
   cfg = config.services.keycloak;
   localDb = cfg.database.createLocally && cfg.database.host == "localhost";
   dbName = if localDb then "keycloak" else cfg.database.name;
@@ -20,7 +21,7 @@ in {
         port = config.services.postgresql.settings.port;
       };
       settings = {
-        hostname = "https://keycloak.${config.networking.domain}";
+        hostname = "https://${hostname}";
         hostname-strict-https = false;
         http-port = 38513;
         http-enabled = true;
@@ -31,8 +32,9 @@ in {
   };
   reverseProxy = {
     domains = {
-      "${builtins.elemAt (builtins.split "://" cfg.settings.hostname) 2}" = {
+      "${hostname}" = {
         port = cfg.settings.http-port;
+        internalOnly = false;
       };
     };
   };

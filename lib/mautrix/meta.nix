@@ -1,5 +1,7 @@
 { pkgs, lib, config, ... }:
 let
+  facebook-domain = "facebook.mautrix.${config.networking.domain}";
+  instagram-domain = "instagram.mautrix.${config.networking.domain}";
   facebookAppservicePort = 29321;
   instagramAppservicePort = 29320;
   homeserverPort = 57261;
@@ -35,7 +37,7 @@ in {
             };
             appservice = {
               address = "http://localhost:${builtins.toString facebookAppservicePort}";
-              public_address = "https://meta.mautrix.${config.networking.domain}";
+              public_address = "https://${facebook-domain}";
               hostname = "127.0.0.1";
               port = facebookAppservicePort;
               id = "facebook";
@@ -81,7 +83,7 @@ in {
             };
             appservice = {
               address = "http://localhost:${builtins.toString instagramAppservicePort}";
-              public_address = "https://meta.mautrix.${config.networking.domain}";
+              public_address = "https://${instagram-domain}";
               hostname = "127.0.0.1";
               port = instagramAppservicePort;
               id = "instagram";
@@ -129,11 +131,13 @@ in {
   });
   reverseProxy = {
     domains = {
-      "facebook.mautrix.samgrayson.me" = {
+      "${facebook-domain}" = {
         port = facebookAppservicePort;
+        internalOnly = true;
       };
-      "instagram.mautrix.samgrayson.me" = {
+      "${instagram-domain}" = {
         port = instagramAppservicePort;
+        internalOnly = true;
       };
     };
   };

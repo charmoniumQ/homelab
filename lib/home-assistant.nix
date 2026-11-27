@@ -181,6 +181,7 @@ in {
       domains = {
         "${cfg.hostname}" = {
           port = cfg.http_port;
+          internalOnly = true;
         };
         # "esphome.${config.networking.domain}" = {
         #   port = config.services.esphome.port;

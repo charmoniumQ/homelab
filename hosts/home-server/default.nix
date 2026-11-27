@@ -63,7 +63,6 @@ in {
   };
   networking = {
     useDHCP = lib.mkForce true;
-    domain = "samgrayson.me";
     enableIPv6 = false;
     firewall = {
       allowedTCPPorts = [ ];

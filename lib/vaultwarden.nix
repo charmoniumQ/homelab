@@ -48,6 +48,7 @@
         "${cfg.domain}" = {
           port = cfg.port;
           extraProxyConfig = "header_up X-Real-IP {remote_host}";
+          internalOnly = false;
         };
       };
     };

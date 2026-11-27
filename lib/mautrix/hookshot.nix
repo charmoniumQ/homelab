@@ -1,5 +1,7 @@
 { config, ... }:
 let
+  domain = "hookshot.matrix.${config.networking.domain}";
+  webhooks-domain = "webooks.hookshot.matrix.${config.networking.domain}";
   homeserverPort = 57261;
   hookshotPort = 43789;
   webhookPort = 56253;
@@ -11,7 +13,7 @@ in {
         bridge = {
           domain = config.networking.domain; # The homeserver's server name.
           url = "http://localhost:${builtins.toString homeserverPort}"; # The URL where Hookshot can reach the client-server API.
-          mediaUrl = "https://hookshot.matrix.${config.networking.domain}"; # Optional. The url where media hosted on the homeserver is reachable (this should be publically reachable from the internet)
+          mediaUrl = "https://${domain}"; # Optional. The url where media hosted on the homeserver is reachable (this should be publically reachable from the internet)
           port = hookshotPort; # The port where hookshot will listen for appservice requests.
           bindAddress = "127.0.0.1"; # The address which Hookshot will bind to. Docker users should set this to `0.0.0.0`.
         };
@@ -52,10 +54,10 @@ in {
   };
   reverseProxy = {
     domains = {
-      "hookshot.matrix.${config.networking.domain}" = {
+      "${domain}" = {
         port = hookshotPort;
       };
-      "webooks.hookshot.matrix.${config.networking.domain}" = {
+      "${webhooks-domain}" = {
         port = webhookPort;
       };
     };

@@ -57,6 +57,7 @@
     domains = {
       "${config.services.grafana.settings.server.domain}" = {
         port = config.services.grafana.settings.server.http_port;
+        internalOnly = true;
       };
     };
   };

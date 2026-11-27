@@ -98,6 +98,7 @@ in {
       "paperless.${config.networking.domain}" = {
         inherit (cfg) port;
         host = "127.0.0.1";
+        internalOnly = false;
       };
     };
   };

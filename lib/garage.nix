@@ -28,15 +28,11 @@
     domains = {
       "s3.garage.${config.networking.domain}" = {
         port = 3900;
-      };
-      "avatars.s3.garage.${config.networking.domain}" = {
-        port = 3900;
-      };
-      "avatars.web.garage.${config.networking.domain}" = {
-        port = 3902;
+        internalOnly = true;
       };
       "admin.garage.${config.networking.domain}" = {
         port = 3903;
+        internalOnly = true;
       };
     };
   };

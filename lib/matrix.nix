@@ -1,7 +1,10 @@
 { config, pkgs, lib, ... }:
 let
   base-domain = "${config.networking.domain}";
-  port = lib.trace "Put this in a hash" 57261;
+  matrix-subdomain = "matrix.${base-domain}";
+  admin-subdomain = "admin-matrix.${base-domain}";
+  element-subdomain = "element.${base-domain}";
+  port = 57261;
   element-webroot = pkgs.element-web.override {
     conf = {
       default_server_name = "${base-domain}";
@@ -55,7 +58,7 @@ in {
           enabled = true;
         };
         server_name = base-domain;
-        public_baseurl = "https://matrix.${base-domain}";
+        public_baseurl = "https://${matrix-subdomain}";
         redis = {
           enabled = true;
         };
@@ -94,20 +97,20 @@ in {
     };
     caddy = {
       virtualHosts = {
-        "matrix.${base-domain}" = {
+        "${matrix-subdomain}" = {
           extraConfig = ''
             reverse_proxy /_matrix/* localhost:${builtins.toString port}
             reverse_proxy /_synapse/client/* localhost:${builtins.toString port}
             reverse_proxy /_synapse/admin/* localhost:${builtins.toString port}
           '';
         };
-        "element.${base-domain}" = {
+        "${element-subdomain}" = {
           extraConfig = ''
             root * ${element-webroot}
             file_server
           '';
         };
-        "admin.matrix.${base-domain}" = {
+        "${admin-subdomain}" = {
           extraConfig = ''
             root * ${synapse-admin}
             file_server
@@ -175,6 +178,16 @@ in {
   #   };
   # };
 
+  dns = {
+    localDomains = [
+      matrix-subdomain
+      element-subdomain
+    ];
+    privateLocalDomains = [
+      admin-subdomain
+    ];
+  };
+
   sops = {
     secrets = {
       "matrix-synapse/oidc_client_secret" = {
@@ -183,18 +196,4 @@ in {
       };
     };
   };
-
-
-  # get a certificate
-  # security = {
-  #   acme = {
-  #     certs = {
-  #       ${config.services.coturn.realm} = {
-  #         /* insert here the right configuration to obtain a certificate */
-  #         postRun = "systemctl restart coturn.service";
-  #         group = "turnserver";
-  #       };
-  #     };
-  #   };
-  # };
 }
