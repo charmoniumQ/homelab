@@ -1,4 +1,40 @@
 { config, lib, ... }: {
+  networking = {
+    domain = "samgrayson.me";
+  };
+  wireguard = {
+    ipv6prefix = "fd56:2339:ee29";
+    ipv4prefix = "10.249.46";
+    server = {
+      ipv4suffix = ".1";
+      ipv6suffix = "::1";
+      publicKey = "B6h01ar1ykKKT6ilj8i8eXsZIinsE4S/1vapxSRKATw=";
+    };
+    clients = {
+      laptop = {
+        ipv4suffix = ".2";
+        ipv6suffix = "::2";
+        publicKey = "8ZWtiYXx6gRHFjVXMw4JyYiK4EbqH5SEznqUA5KL40k=";
+      };
+      sams-pixel-4 = {
+        ipv4suffix = ".3";
+        ipv6suffix = "::3";
+        publicKey = "e3x62VmnK+ZK5NExwbXYeFETrRuLjzcNDr6UnJP0GEU=";
+      };
+      # kts-laptop = {
+      #   ipv4suffix = ".4";
+      #   ipv6suffix = "::4";
+      # };
+      # kts-pixel-4 = {
+      #   ipv4suffix = ".5";
+      #   ipv6suffix = "::5";
+      # };
+      # kts-pixel-8 = {
+      #   ipv4suffix = ".6";
+      #   ipv6suffix = "::6";
+      # };
+    };
+  };
   sysadmin = {
     email = "sam+acme@samgrayson.me";
     sshKeys = [
