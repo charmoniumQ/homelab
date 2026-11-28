@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.wireguard;
   client = config.wireguard.clients.${config.networking.hostName};
@@ -43,6 +43,16 @@ in {
               persistentKeepalive = 25;
             }
           ];
+
+          # NetworkManager owns /etc/resolv.conf on the laptop, so the
+          # systemd-networkd DNS setting below is not enough there.
+          # postSetup = lib.optionalString config.networking.networkmanager.enable ''
+          #   printf 'nameserver ${cfg.ipv4prefix}${cfg.server.ipv4suffix}\nnameserver ${cfg.ipv6prefix}${cfg.server.ipv6suffix}\n' \
+          #     | ${pkgs.openresolv}/bin/resolvconf -a wg0 -m 0 -x
+          # '';
+          # postShutdown = lib.optionalString config.networking.networkmanager.enable ''
+          #   ${pkgs.openresolv}/bin/resolvconf -d wg0 -f
+          # '';
         };
       };
     };

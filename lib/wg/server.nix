@@ -54,13 +54,18 @@ in {
       settings = {
         server = {
           interface = [
+            "127.0.0.1"
+            "::1"
             "${cfg.ipv4prefix}${cfg.server.ipv4suffix}"
             "${cfg.ipv6prefix}${cfg.server.ipv6suffix}"
           ];
           access-control = [
+            "127.0.0.1/32 allow"
+            "::1/128 allow"
             "${cfg.ipv4prefix}${cfg.server.ipv4suffix}/${builtins.toString cfg.ipv4cidr} allow"
             "${cfg.ipv6prefix}${cfg.server.ipv6suffix}/${builtins.toString cfg.ipv6cidr} allow"
             "0.0.0.0/0 refuse"
+            "::/0 refuse"
           ];
 
           # Private DNS overrides
@@ -68,10 +73,10 @@ in {
           local-zone = [
             "${config.networking.domain}. transparent"
           ];
-          local-data = builtins.map (domain: ''
-            "${domain}. A ${cfg.ipv4prefix}${cfg.server.ipv4suffix}"
-            "${domain}. AAAA ${cfg.ipv6prefix}${cfg.server.ipv6suffix}"
-          '') config.dns.privateLocalDomains;
+          local-data = lib.concatMap (domain: [
+            "\"${domain}. A ${cfg.ipv4prefix}${cfg.server.ipv4suffix}\""
+            "\"${domain}. AAAA ${cfg.ipv6prefix}${cfg.server.ipv6suffix}\""
+          ]) (lib.unique config.dns.privateLocalDomains);
         };
       };
     };

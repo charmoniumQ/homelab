@@ -2,16 +2,10 @@
 {
   config = {
     dns = {
-      localDomains = builtins.map
-        (value: value.host)
-        (builtins.filter
-          (value: !value.internalOnly)
-          (builtins.attrValues config.reverseProxy.domains));
-      privateLocalDomains = builtins.map
-        (value: value.host)
-        (builtins.filter
-          (value: value.internalOnly)
-          (builtins.attrValues config.reverseProxy.domains));
+      localDomains = builtins.attrNames
+        (lib.filterAttrs (_: value: !value.internalOnly) config.reverseProxy.domains);
+      privateLocalDomains = builtins.attrNames
+        (lib.filterAttrs (_: value: value.internalOnly) config.reverseProxy.domains);
     };
     networking = {
       firewall = {

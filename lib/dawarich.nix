@@ -32,7 +32,7 @@ in {
       domains = {
         "${config.services.dawarich.localDomain}" = {
           port = config.services.dawarich.webPort;
-          internalOnly = true;
+          internalOnly = false;
         };
       };
     };

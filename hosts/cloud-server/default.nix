@@ -114,6 +114,10 @@ in {
     privateLocalDomains = [
       "ssh.${config.networking.domain}"
     ];
+    localDomains = [
+      "dns.${config.networking.domain}"
+      "wireguard.${config.networking.domain}"
+    ];
   };
   services = {
     keycloak = {
